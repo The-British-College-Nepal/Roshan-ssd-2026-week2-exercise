@@ -3,17 +3,17 @@ package counter;
 
 public class WordProcessor implements Counter {
 
-    // Encapsulated fallback text
+    // Step 3: Encapsulated fallback text
     private String text = "";
 
-    // Store fallback text
-    public void setText(String text) {
-        this.text = text;
+    // Getter method
+    public String getText() {
+        return this.text;
     }
 
-    // Retrieve fallback text
-    public String getText() {
-        return text;
+    // Setter method
+    public void setText(String text) {
+        this.text = text;
     }
 
     // Count words
@@ -21,7 +21,7 @@ public class WordProcessor implements Counter {
     public int countWords(String sentence) {
 
         if (sentence == null) {
-            sentence = text;
+            sentence = this.text;
         }
 
         if (sentence.isEmpty()) {
@@ -36,7 +36,7 @@ public class WordProcessor implements Counter {
     public int countLetters(String sentence) {
 
         if (sentence == null) {
-            sentence = text;
+            sentence = this.text;
         }
 
         int letters = 0;
@@ -52,12 +52,12 @@ public class WordProcessor implements Counter {
         return letters;
     }
 
-    // Get total length
+    // Get total character length
     @Override
     public int getLength(String sentence) {
 
         if (sentence == null) {
-            sentence = text;
+            sentence = this.text;
         }
 
         return sentence.length();
